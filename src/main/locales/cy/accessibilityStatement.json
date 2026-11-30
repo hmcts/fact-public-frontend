@@ -41,7 +41,7 @@
   "h7": "Gwybodaeth dechnegol am hygyrchedd y wefan hon",
   "p13": "Mae Gwasanaeth Llysoedd a Thribiwnlysoedd EF wedi ymrwymo i sicrhau bod ei wefan yn hygyrch, yn unol â Rheoliadau Hygyrchedd Cyrff y Sector Cyhoeddus (Gwefannau a Rhaglenni Symudol) (Rhif 2) 2018.",
   "h8": "Statws cydymffurfiaeth",
-  "p14": "Mae’r wefan hon yn cydymffurfio’n llawn â’r Canllawiau Hygyrchedd Cynnwys Gwe fersiwn 2.2 safon AA.",
+  "p14": "Mae'r wefan hon yn cydymffurfio'n rhannol â safon fersiwn 2.2 AA WCAG (Canllawiau Hygyrchedd Cynnwys Gwe).",
   "h14": "Beth rydym yn ei wneud i wella hygyrchedd",
   "p23": "Rydym yn cynnal profion awtomataidd yn barhaus gan ddefnyddio <a class=\"govuk-link\" href=\"https://pa11y.org/\">Pa11y</a> ym mhob cam o adeiladu. Rydym hefyd yn gweithio gyda thîm mewnol Canolfan Ragoriaeth Hygyrchedd GLlTEF i sicrhau ein bod yn dilyn arferion hygyrchedd gorau ac i gael cymorth gydag archwiliadau.",
   "h9": "Paratoi’r datganiad hygyrchedd hwn",
