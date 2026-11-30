@@ -7,7 +7,7 @@ const SECTION_HEADINGS = {
   usefulInformationCy: 'Gwybodaeth ddefnyddiol',
   contactDetailsEn: 'Contact details',
   contactDetailsCy: 'Manylion cyswllt',
-  casesHeardEn: 'Cases heard',
+  casesHeardEn: 'This location handles',
   translationEn: 'Translation and interpretation',
   translationCy: 'Cyfieithu a chyfieithu ar y pryd',
   accessibilityEn: 'Accessibility',
@@ -291,18 +291,21 @@ test.describe('Court Page Accordion Content', () => {
     }
   });
 
-  test('should verify "Cases heard" section content', async ({ courtPage }) => {
+  test('should verify "This location handles" section content', async ({ courtPage }) => {
     await courtPage.goto(courtData.defaultCourt.slug);
-    await courtPage.expandAccordionSection('Cases heard');
-    await courtPage.expectAccordionSectionContent('Cases heard', 'The types of cases that are heard at this location');
+    await courtPage.expandAccordionSection('This location handles');
+    await courtPage.expectAccordionSectionContent(
+      'This location handles',
+      'The types of cases that are heard at this location'
+    );
   });
 
-  test('should verify "Cases heard" section renders list items and outbound links in English and Welsh', async ({
+  test('should verify "This location handles" section renders list items and outbound links in English and Welsh', async ({
     page,
     courtPage,
   }) => {
     await courtPage.goto(courtData.defaultCourt.slug);
-    await courtPage.expandAccordionSection('Cases heard');
+    await courtPage.expandAccordionSection('This location handles');
     const englishItems = page.locator('#cases-heard li');
     if (courtData.defaultCourt.body.courtAreasOfLaw.length > 0) {
       await expect(englishItems.first()).toBeVisible();
