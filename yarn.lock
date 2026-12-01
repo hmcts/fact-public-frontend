@@ -7007,12 +7007,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"baseline-browser-mapping@npm:2.11.38":
-  version: 2.11.38
-  resolution: "baseline-browser-mapping@npm:2.11.38"
+"baseline-browser-mapping@npm:2.11.41":
+  version: 2.11.41
+  resolution: "baseline-browser-mapping@npm:2.11.41"
   bin:
     baseline-browser-mapping: dist/cli.cjs
-  checksum: 10/ebd7938e8bdd2ff4b6ff278218810268b8ecbc0e1e6c1bee6961b6e32b23e60d1ac680828453e0d8d5d7f708e09f950ed805472827123e89c9b0e62b2944bf6f
+  checksum: 10/c15c0fb24285f5427c6c2fa3009ce31987efa97d03f6f90dc34cd4a56f5bc3798a22d7ec636ba118f0bb4e360b34cf917b9381b2fc393babfa1c5e504861f8c6
   languageName: node
   linkType: hard
 
