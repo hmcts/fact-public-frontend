@@ -31,7 +31,7 @@ test.describe('Service Centre Page', () => {
     await serviceCentrePage.expectMainContentToContainText(`Page last reviewed: ${expectedDate}`);
     await serviceCentrePage.expectAddressesToContainText('Visit and send documents to');
     await serviceCentrePage.expectUsefulInformationToContainText('Scammers');
-    await serviceCentrePage.expectAccordionButtonsToContainText(['Contact details', 'Cases heard']);
+    await serviceCentrePage.expectAccordionButtonsToContainText(['Contact details', 'This location handles']);
     await serviceCentrePage.expectSectionOrder([
       'h1',
       'addresses',
@@ -67,10 +67,10 @@ test.describe('Service Centre Page', () => {
     await serviceCentrePage.expectMainContentToContainText(`Adolygwyd y dudalen hon ddiwethaf ar: ${expectedDate}`);
     await serviceCentrePage.expectAddressesToContainText('Ewch i ac anfonwch ddogfennau i');
     await serviceCentrePage.expectUsefulInformationToContainText('Gwybodaeth ddefnyddiol');
-    await serviceCentrePage.expectAccordionButtonsToContainText(['Manylion cyswllt', 'Achosion a wrandawyd']);
+    await serviceCentrePage.expectAccordionButtonsToContainText(['Manylion cyswllt', "Mae'r lleoliad hwn yn ymdrin â"]);
     await serviceCentrePage.expectLanguageLinkToContainText('English');
 
-    await serviceCentrePage.expandAccordionSection('Achosion a wrandawyd');
+    await serviceCentrePage.expandAccordionSection("Mae'r lleoliad hwn yn ymdrin â");
     await serviceCentrePage.expectCasesHeardToBePopulated();
 
     // FACT-2960 - disabling as we can't guarantee case links for randomised service areas
@@ -100,7 +100,7 @@ test.describe('Service Centre Page', () => {
   }) => {
     const serviceCentre = serviceCentreData.defaultServiceCentre;
     await serviceCentrePage.goto(serviceCentre.slug, 'en');
-    await serviceCentrePage.expectAccordionSectionsCollapsed(['Contact details', 'Cases heard']);
+    await serviceCentrePage.expectAccordionSectionsCollapsed(['Contact details', 'This location handles']);
 
     await serviceCentrePage.expandAccordionSection('Contact details');
     await serviceCentrePage.expectContactDetailsSummaryListCount(1);
@@ -108,7 +108,7 @@ test.describe('Service Centre Page', () => {
     await serviceCentrePage.expectContactPhoneLinkCount(1);
     await serviceCentrePage.expectContactEmailLinkToBeVisible();
 
-    await serviceCentrePage.expandAccordionSection('Cases heard');
+    await serviceCentrePage.expandAccordionSection('This location handles');
     await serviceCentrePage.expectCasesHeardToBePopulated();
     await serviceCentrePage.expectFirstCaseLinkToOpenInNewTab();
   });
