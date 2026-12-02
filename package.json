@@ -144,7 +144,7 @@
     "@opentelemetry/sdk-trace-web": "2.12.1",
     "@opentelemetry/instrumentation-http": "0.223.2",
     "@azure/msal-node": "7.2.3",
-    "minimatch": "11.0.9",
+    "minimatch": "11.0.10",
     "@babel/core": "8.1.4",
     "@humanfs/node": "0.17.0",
     "@ungap/structured-clone": "1.4.0",
