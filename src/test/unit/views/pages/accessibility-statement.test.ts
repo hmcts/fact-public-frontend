@@ -27,31 +27,34 @@ describe('AccessibilityStatement View', () => {
 
     // Check Accessibility details
     expect(html).toContain(i18n.accessibility_details.heading);
-    expect(html).toContain(i18n.accessibility_details.intro);
-    expect(html).toContain(i18n.accessibility_details.sub_heading);
-    expect(html).toContain(i18n.accessibility_details.main_content.p1);
-    expect(html).toContain(i18n.accessibility_details.main_content.p2.content);
-    for (const bullet of i18n.accessibility_details.main_content.p2.bullets) {
+    expect(html).toContain(i18n.accessibility_details.intro.p1);
+    expect(html).toContain(i18n.accessibility_details.intro.p2);
+
+    // Check non-accessible content
+    expect(html).toContain(i18n.non_accessible_content.intro);
+    for (const bullet of i18n.non_accessible_content.bullets) {
       expect(html).toContain(escapeHtml(bullet));
     }
-    expect(html).toContain(i18n.accessibility_details.main_content.p3);
+
+    // Check feedback and statement preparation
+    expect(html).toContain(i18n.p6);
+    expect(html).toContain(i18n.p15);
+    expect(html).toContain(i18n.p16);
 
     // Check H2s
     expect(html).toContain(i18n.h3);
-    expect(html).toContain(i18n.h4);
+    expect(html).toContain(i18n.non_accessible_content.heading);
     expect(html).toContain(i18n.h5);
     expect(html).toContain(i18n.h6);
     expect(html).toContain(i18n.h7);
     expect(html).toContain(i18n.h8);
-    expect(html).toContain(i18n.h9);
 
     // Check H3s
+    expect(html).toContain(i18n.non_accessible_content.sub_heading);
     expect(html).toContain(i18n.h14);
+    expect(html).toContain(i18n.h9);
 
-    // Check H4s
-    expect(html).toContain(i18n.h10);
-    expect(html).toContain(i18n.h11);
-    expect(html).toContain(i18n.h12);
+    expect(html).not.toContain('<h4');
 
     // Check links
     expect(html).toContain('href="http://www.find-court-tribunal.service.gov.uk"');
@@ -81,30 +84,33 @@ describe('AccessibilityStatement View', () => {
 
     // Check Accessibility details
     expect(html).toContain(escapeHtml(welshI18n.accessibility_details.heading));
-    expect(html).toContain(escapeHtml(welshI18n.accessibility_details.intro));
-    expect(html).toContain(escapeHtml(welshI18n.accessibility_details.sub_heading));
-    expect(html).toContain(escapeHtml(welshI18n.accessibility_details.main_content.p1));
-    expect(html).toContain(escapeHtml(welshI18n.accessibility_details.main_content.p2.content));
-    for (const bullet of welshI18n.accessibility_details.main_content.p2.bullets) {
+    expect(html).toContain(escapeHtml(welshI18n.accessibility_details.intro.p1));
+    expect(html).toContain(escapeHtml(welshI18n.accessibility_details.intro.p2));
+
+    // Check non-accessible content
+    expect(html).toContain(escapeHtml(welshI18n.non_accessible_content.intro));
+    for (const bullet of welshI18n.non_accessible_content.bullets) {
       expect(html).toContain(escapeHtml(bullet));
     }
-    expect(html).toContain(escapeHtml(welshI18n.accessibility_details.main_content.p3));
+
+    // Check feedback and statement preparation
+    expect(html).toContain(escapeHtml(welshI18n.p6));
+    expect(html).toContain(escapeHtml(welshI18n.p15));
+    expect(html).toContain(welshI18n.p16);
 
     // Check H2s
     expect(html).toContain(escapeHtml(welshI18n.h3));
-    expect(html).toContain(escapeHtml(welshI18n.h4));
+    expect(html).toContain(escapeHtml(welshI18n.non_accessible_content.heading));
     expect(html).toContain(escapeHtml(welshI18n.h5));
     expect(html).toContain(escapeHtml(welshI18n.h6));
     expect(html).toContain(escapeHtml(welshI18n.h7));
     expect(html).toContain(escapeHtml(welshI18n.h8));
-    expect(html).toContain(escapeHtml(welshI18n.h9));
 
     // Check H3s
+    expect(html).toContain(escapeHtml(welshI18n.non_accessible_content.sub_heading));
     expect(html).toContain(escapeHtml(welshI18n.h14));
+    expect(html).toContain(escapeHtml(welshI18n.h9));
 
-    // Check H4s
-    expect(html).toContain(escapeHtml(welshI18n.h10));
-    expect(html).toContain(escapeHtml(welshI18n.h11));
-    expect(html).toContain(escapeHtml(welshI18n.h12));
+    expect(html).not.toContain('<h4');
   });
 });
