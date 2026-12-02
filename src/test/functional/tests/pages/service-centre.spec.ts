@@ -37,7 +37,6 @@ test.describe('Service Centre Page', () => {
       'addresses',
       'useful-information',
       'service-centre-details-accordion',
-      'h1',
     ]);
 
     for (const excludedAccordions of [
