@@ -15,27 +15,23 @@
   "p4": "<a class=\"govuk-link\" href=\"https://mcmw.abilitynet.org.uk/\">AbilityNet</a> has advice on making your device easier to use if you have a disability.",
   "accessibility_details": {
     "heading": "How accessible this website is",
-    "intro": "The service is using common styles, patterns and components from the GOV.UK Design System which are widely regarded as accessible.",
-    "sub_heading": "URLs referenced in plain text are not interactive links",
-    "main_content": {
-      "p1": "Some pages display web addresses as plain text within the content of pages rather than as clickable interactive links. This can make navigation more difficult for some user groups.",
-      "p2": {
-        "content": "While it is possible to copy and paste URL text into a search bar using a keyboard, it requires multiple shortcuts that not all users may know or be able to perform easily - particularly those with:",
-        "bullets": [
-          "Motor impairments (fine control over Shift + arrow selection)",
-          "Screen reader users (who may not be able to accurately “select” text they can’t see)",
-          "Cognitive impairments (remembering multiple keyboard steps)"
-        ]
-      },
-      "p3": "We recognise this disproportionately reduces usability for some groups and plan to resolve this in an upcoming frontend update that will contain only fully interactive links."
+    "intro": {
+      "p1": "We know some parts of this website are not fully accessible:",
+      "p2": "Some text content in collapsed sections on court information pages cannot be navigated to using VoiceOver on Safari. This may mean some screen reader users will miss key information on court information pages. This fails WCAG 2.2 success criterion 1.3.1 (Info and Relationships)."
     }
   },
   "h3": "Feedback and contact information",
-  "p6": "If you need information on this website in a different format like accessible PDF, large print, easy read or audio recording or braille:",
+  "p6": "If you find any problems not listed on this page or think we’re not meeting accessibility requirements or, you need information on this website in a different format like accessible PDF, large print, easy read, audio recording or braille, contact:",
   "bullet1": "email <a class=\"govuk-link\" href=\"mailto:hmctsfinderfeedback@justice.gov.uk\">hmctsfinderfeedback@justice.gov.uk</a>",
   "p7": "We’ll consider your request and get back to you within 10 working days.",
-  "h4": "Reporting accessibility problems with this website",
-  "p8": "We’re always looking to improve the accessibility of this website. If you find any problems  not listed on this page or think we’re not meeting accessibility requirements, contact:",
+  "non_accessible_content": {
+    "heading": "Non-accessible content",
+    "intro": "The content is non-accessible for the following reason(s):",
+    "sub_heading": "Non-compliance with the accessibility regulations",
+    "bullets": [
+      "Some text content in collapsed sections on court information pages cannot be navigated to using VoiceOver on Safari. This may mean some screen reader users will miss key information on court information pages. This fails WCAG 2.2 success criterion 1.3.1 (Info and Relationships)"
+    ]
+  },
   "h5": "Enforcement procedure",
   "p9": "The Equality and Human Rights Commission (EHRC) is responsible for enforcing the Public Sector Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018 (the ‘accessibility regulations’). If you’re not happy with how we respond to your complaint, <a class=\"govuk-link\" href=\"https://www.equalityadvisoryservice.com/\">contact the Equality Advisory and Support Service (EASS) (opens in a new window)</a>.",
   "h6": "Contacting us by phone or visiting us in person",
@@ -45,17 +41,10 @@
   "h7": "Technical information about this website’s accessibility",
   "p13": "HM Courts and Tribunal Services are committed to making its websites accessible, in accordance with the Public Sector Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018.",
   "h8": "Compliance status",
-  "p14": "This website is fully compliant with the Web Content Accessibility Guidelines version 2.2 AA standard.",
+  "p14": "This website is partially compliant with the WCAG (Web Content Accessibility Guidelines) version 2.2 AA standard.",
   "h14": "What we’re doing to improve accessibility",
   "p23": "We continually run automated tests using <a class=\"govuk-link\" href=\"https://pa11y.org/\">Pa11y</a> at all stages of build. We also work with the internal HMCTS Accessibility Testing Centre of Excellence team to ensure we are following best accessibility practices and for support with audits.",
   "h9": "Preparation of this accessibility statement",
-  "p15": "This statement was prepared on 3 December 2020. It was last reviewed on 08 April 2025.",
-  "p16": "This website was audited by the internal HMCTS Accessibility Testing Centre of Excellence team on 6 January 2025 across a range of assistive technologies and automated tools.",
-  "p17": "This is an excerpt from the DAC report explaining their methodology:",
-  "h10": "Testing procedure:",
-  "p18": "“The service is tested by a team of experienced auditors and analysts, many of whom are disabled individuals and users of adaptive technology. The combination of subjective pan-disability user feedback and comprehensive technical auditing allows us to measure how the service performs technically and practically, thereby offering an essential added dimension to our test results that other methods of testing cannot provide.”",
-  "h11": "User testing:",
-  "p19": "“Manual accessibility checking was conducted by a team of disabled individuals, using a range of adaptive technologies (hardware and software designed to facilitate the use of computers by people with disabilities).”",
-  "h12": "Technical auditing:",
-  "p20": "“Technical auditing involves the experienced application of a number of technical auditing and standards compliance assessment tools. This combined with an extensive knowledge of WCAG, its application and wider global practice provides the DAC website with further credibility and quality.”"
+  "p15": "This statement was prepared on 23 November 2026. It was last reviewed on 23 November 2026.",
+  "p16": "This website was audited by the internal HMCTS Accessibility Testing Centre of Excellence team on 5 November 2026 across a range of assistive technologies and automated tools."
 }
