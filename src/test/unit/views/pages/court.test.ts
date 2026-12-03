@@ -59,7 +59,7 @@ describe('Court page', () => {
     expect(html).toContain(i18n.accordion.hideSection);
   });
 
-  test('renders a distinct alt text and caption for the court image, avoiding duplication', () => {
+  test('renders the court image as decorative with the court name as its caption', () => {
     const court = {
       name: 'Test Court',
       lastUpdatedAt: '1 January 2024',
