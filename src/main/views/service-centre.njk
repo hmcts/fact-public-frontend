@@ -16,8 +16,8 @@
   ) }}
 {% endset %}
 
-
-{% if serviceCentre.serviceCentreAreasOfLaw and serviceCentre.serviceCentreAreasOfLaw.length %}
+{% if serviceCentre.serviceCentreAreasOfLaw | length > 0
+  and serviceCentre.serviceCentreAreasOfLaw[0].areasOfLaw | length > 0 %}
   {% set casesHeardHtml %}
     {{ renderCasesHeard(serviceCentre.serviceCentreAreasOfLaw, casesHeard, htmlLang) }}
   {% endset %}
