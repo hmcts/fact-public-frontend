@@ -59,7 +59,7 @@ describe('Court page', () => {
     expect(html).toContain(i18n.accordion.hideSection);
   });
 
-  test('renders a distinct alt text and caption for the court image, avoiding duplication', () => {
+  test('renders the court image as decorative with the court name as its caption', () => {
     const court = {
       name: 'Test Court',
       lastUpdatedAt: '1 January 2024',
@@ -93,11 +93,10 @@ describe('Court page', () => {
       accessibility: i18n.accessibility,
       buildingFacilities: i18n.buildingFacilities,
       accordion: i18n.accordion,
-      courtImageAlt: i18n.courtImageAlt,
       htmlLang: 'en',
     });
 
-    expect(html).toContain(`alt="Test Court: ${i18n.courtImageAlt}"`);
+    expect(html).toContain('src="https://example.com/photo.jpg" alt=""');
     expect(html).not.toContain('alt="Test Court"');
     expect(html).toContain('<p class="govuk-body-s">Test Court</p>');
   });
