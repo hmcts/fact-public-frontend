@@ -226,7 +226,7 @@ export class DataApiRequests {
         '/search/services/v1',
         data => serviceSchema.array().parse(data),
         {},
-        { cachePolicy: 'reference' }
+        { cachePolicy: 'admin' }
       );
     } catch (error: unknown) {
       return this.handleError(error, 'Error fetching service details:');
@@ -245,7 +245,7 @@ export class DataApiRequests {
         data => serviceAreaSchema.array().parse(data),
         {},
         {
-          cachePolicy: 'reference',
+          cachePolicy: 'admin',
         }
       );
     } catch (error: unknown) {
