@@ -1,3 +1,5 @@
+import { expect } from '@jest/globals';
+
 import { env } from '../helpers/nunjucksEnv';
 
 const courtCy = require('../../../../main/locales/cy/court.json');
@@ -149,5 +151,12 @@ describe('Service centre page', () => {
 
     expect(html).toContain(en.addresses.noAddressFound);
     expect(html).not.toContain('1 Service Street');
+  });
+
+  test('renders service centre accordian without remembering expanded state', () => {
+    const html = renderPage(en);
+
+    expect(html).toContain('id="service-centre-details-accordion"');
+    expect(html).toContain('data-remember-expanded="false"');
   });
 });
