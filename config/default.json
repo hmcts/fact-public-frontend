@@ -2,7 +2,7 @@
   "useCSRFProtection": true,
   "displayOSOutageWarning": false,
   "dataApiCache": {
-    "referenceTtlMs": 86400000,
+    "referenceTtlMs": 60000,
     "adminTtlMs": 60000
   },
   "security": {

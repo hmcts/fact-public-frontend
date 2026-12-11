@@ -134,16 +134,6 @@ describe('DataApiRequests', () => {
         serviceCentre: false,
       },
     ];
-    const servicesPayload = [
-      {
-        id: '33333333-3333-4333-8333-333333333333',
-        name: 'Adoption',
-        nameCy: 'Mabwysiadu',
-        description: null,
-        descriptionCy: null,
-        serviceAreas: ['area-a'],
-      },
-    ];
 
     it('reuses an admin response until its TTL expires', async () => {
       jest.useFakeTimers();
@@ -156,27 +146,6 @@ describe('DataApiRequests', () => {
       await jest.advanceTimersByTimeAsync(Number(appConfig.get('dataApiCache.adminTtlMs')));
 
       await expect(requests.getByName('Blackburn')).resolves.toEqual(searchPayload);
-      expect(getStub.callCount).toBe(2);
-    });
-
-    it('applies the longer reference TTL independently', async () => {
-      jest.useFakeTimers();
-      const adminTtlMs = Number(appConfig.get('dataApiCache.adminTtlMs'));
-      const referenceTtlMs = Number(appConfig.get('dataApiCache.referenceTtlMs'));
-      const getStub = sandbox.stub(dataApi, 'get').resolves({ data: servicesPayload });
-
-      await expect(requests.getAllServices()).resolves.toEqual(
-        expect.arrayContaining([
-          expect.objectContaining({ id: '33333333-3333-4333-8333-333333333333', slug: 'adoption' }),
-        ])
-      );
-
-      await jest.advanceTimersByTimeAsync(adminTtlMs);
-      await requests.getAllServices();
-      expect(getStub.calledOnce).toBe(true);
-
-      await jest.advanceTimersByTimeAsync(referenceTtlMs - adminTtlMs);
-      await requests.getAllServices();
       expect(getStub.callCount).toBe(2);
     });
 
