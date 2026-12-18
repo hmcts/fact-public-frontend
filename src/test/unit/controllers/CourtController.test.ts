@@ -9,7 +9,10 @@ import { CourtService, CourtViewModel } from '../../../main/services/CourtServic
 import { badResponseDataApiError, notFoundDataApiError } from '../mocks/dataApiError';
 import { mockRequest } from '../mocks/mockRequest';
 
-const injectedDataApiMock = { getCourtDetails: jest.fn() };
+const injectedDataApiMock = {
+  getCourtDetails: jest.fn(),
+  getServiceCentreDetails: jest.fn(),
+};
 const injectedCourtServiceMock = { formatData: jest.fn() };
 
 const getMocks = () => {
@@ -56,6 +59,7 @@ describe('CourtController', () => {
   beforeEach(() => {
     const { dataApiMock, courtServiceMock } = getMocks();
     dataApiMock.getCourtDetails.mockReset();
+    dataApiMock.getServiceCentreDetails.mockReset();
     courtServiceMock.formatData.mockReset();
   });
 
@@ -71,12 +75,42 @@ describe('CourtController', () => {
 
       const { dataApiMock } = getMocks();
       dataApiMock.getCourtDetails.mockResolvedValue(notFoundDataApiError);
+      dataApiMock.getServiceCentreDetails.mockResolvedValue(notFoundDataApiError);
 
       await controller.get(req, res);
 
       expect(dataApiMock.getCourtDetails).toHaveBeenCalledWith('missing-court');
+      expect(dataApiMock.getServiceCentreDetails).toHaveBeenCalledWith('missing-court');
       expect(res.status).toHaveBeenCalledWith(404);
       expect(res.render).toHaveBeenCalledWith('not-found', { heading: 'Not found' });
+    });
+
+    test('redirects to service centre when court is not found but service centre exists', async () => {
+      const controller = buildController();
+      const req = mockRequest({});
+      req.params.slug = 'test-service-centre';
+      req.originalUrl = '/courts/test-service-centre';
+      const res = {
+        status: jest.fn().mockReturnThis(),
+        render: jest.fn(),
+        redirect: jest.fn(),
+      } as unknown as Response;
+
+      const { dataApiMock } = getMocks();
+      dataApiMock.getCourtDetails.mockResolvedValue(notFoundDataApiError);
+      dataApiMock.getServiceCentreDetails.mockResolvedValue({
+        id: '1',
+        name: 'Test Service Centre',
+        slug: 'test-service-centre',
+        open: true,
+      });
+
+      await controller.get(req, res);
+
+      expect(dataApiMock.getCourtDetails).toHaveBeenCalledWith('test-service-centre');
+      expect(dataApiMock.getServiceCentreDetails).toHaveBeenCalledWith('test-service-centre');
+      expect(res.redirect).toHaveBeenCalledWith(301, '/service-centres/test-service-centre');
+      expect(res.render).not.toHaveBeenCalled();
     });
 
     test('renders the error page without formatting a non-404 API failure as a court', async () => {
@@ -96,6 +130,7 @@ describe('CourtController', () => {
       expect(res.status).toHaveBeenCalledWith(HttpStatusCode.BadGateway);
       expect(res.render).toHaveBeenCalledWith('error', { h1: 'Something went wrong' });
       expect(courtServiceMock.formatData).not.toHaveBeenCalled();
+      expect(dataApiMock.getServiceCentreDetails).not.toHaveBeenCalled();
     });
 
     test('renders court-closed with interpolated title when court is closed', async () => {

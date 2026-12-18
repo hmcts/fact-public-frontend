@@ -2,7 +2,7 @@ import { GET, route } from 'awilix-express';
 import { Response } from 'express';
 
 import { FactRequest } from '../interfaces/FactRequest';
-import { isDataApiError } from '../requests/DataApiError';
+import { DataApiError, isDataApiError } from '../requests/DataApiError';
 import { DataApiRequests } from '../requests/DataApiRequests';
 import { Court } from '../schemas/courtSchema';
 import { CourtService, CourtViewModel } from '../services/CourtService';
@@ -37,9 +37,16 @@ export default class CourtController extends BaseController {
   @route('/:slug')
   @GET()
   public async get(req: FactRequest, res: Response): Promise<void> {
-    const result = await this.dataApiRequests.getCourtDetails(req.params.slug as string);
+    const slug = req.params.slug as string;
+    const result = await this.dataApiRequests.getCourtDetails(slug);
 
     if (isDataApiError(result)) {
+      if (this.isNotFound(result)) {
+        const redirectUrl = await this.getServiceCentreRedirect(req, slug);
+        if (redirectUrl) {
+          return res.redirect(301, redirectUrl);
+        }
+      }
       return this.renderDataApiError(req, res, result);
     }
 
@@ -57,5 +64,21 @@ export default class CourtController extends BaseController {
     return this.renderView(req, res, 'court', 'court', {
       court: viewModel,
     });
+  }
+
+  private async getServiceCentreRedirect(req: FactRequest, slug: string): Promise<string | undefined> {
+    const serviceCentre = await this.dataApiRequests.getServiceCentreDetails(slug);
+
+    if (isDataApiError(serviceCentre)) {
+      return undefined;
+    }
+
+    const queryIndex = req.originalUrl.indexOf('?');
+    const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : '';
+    return `/service-centres/${encodeURIComponent(slug)}${query}`;
+  }
+
+  private isNotFound(result: DataApiError): boolean {
+    return result.status === 404;
   }
 }
