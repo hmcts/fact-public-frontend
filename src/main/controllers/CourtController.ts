@@ -1,4 +1,5 @@
 import { GET, route } from 'awilix-express';
+import { HttpStatusCode } from 'axios';
 import { Response } from 'express';
 
 import { FactRequest } from '../interfaces/FactRequest';
@@ -79,6 +80,6 @@ export default class CourtController extends BaseController {
   }
 
   private isNotFound(result: DataApiError): boolean {
-    return result.status === 404;
+    return result.status === HttpStatusCode.NotFound;
   }
 }

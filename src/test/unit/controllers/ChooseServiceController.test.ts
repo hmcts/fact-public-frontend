@@ -64,7 +64,7 @@ describe('ChooseServiceController', () => {
     expect(mockGetAllServices).not.toHaveBeenCalled();
   });
 
-  test('renders old /services/search-by-postcode link to /search-by-postcode', async () => {
+  test('redirects old /services/search-by-postcode link to /search-by-postcode', async () => {
     req.params = { action: 'search-by-postcode' };
     req.originalUrl = '/services/search-by-postcode';
 
