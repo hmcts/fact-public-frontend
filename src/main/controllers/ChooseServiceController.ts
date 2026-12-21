@@ -16,6 +16,11 @@ export class ChooseServiceController extends BaseController {
 
   @GET()
   public async render(req: FactRequest, res: Response): Promise<void> {
+    if (req.params.action === 'search-by-postcode') {
+      const queryIndex = req.originalUrl.indexOf('?');
+      const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : '';
+      return res.redirect(301, `/search-by-postcode${query}`);
+    }
     await this.renderInternal(req, res);
   }
 

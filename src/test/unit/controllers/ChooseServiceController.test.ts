@@ -64,6 +64,16 @@ describe('ChooseServiceController', () => {
     expect(mockGetAllServices).not.toHaveBeenCalled();
   });
 
+  test('redirects old /services/search-by-postcode link to /search-by-postcode', async () => {
+    req.params = { action: 'search-by-postcode' };
+    req.originalUrl = '/services/search-by-postcode';
+
+    await controller.render(req as FactRequest, res);
+
+    expect(res.redirect).toHaveBeenCalledWith(301, '/search-by-postcode');
+    expect(res.render).not.toHaveBeenCalled();
+  });
+
   test('renders a controlled dependency error when services cannot be loaded', async () => {
     mockGetAllServices.mockResolvedValue(unavailableDataApiError);
 
