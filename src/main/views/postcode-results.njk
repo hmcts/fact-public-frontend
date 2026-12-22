@@ -8,10 +8,7 @@
 {% endblock %}
 
 {% block content %}
-  {% set searchResults = results.courts %}
-  {% if not postcodeOnlySearch and results.locations %}
-    {% set searchResults = results.locations %}
-  {% endif %}
+  {% set searchResults = results.locations %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
       <h1 class="govuk-heading-l">

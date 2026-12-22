@@ -15,7 +15,6 @@ import {
 import { CourtBasic, courtBasicSchema } from '../schemas/courtBasicSchema';
 import { Court, courtSchema } from '../schemas/courtSchema';
 import { ServiceAreaSearchResult, serviceAreaSearchResultSchema } from '../schemas/courtServiceAreas';
-import { CourtWithDistance, courtWithDistanceSchema } from '../schemas/courtWithDistance';
 import { SearchResult, searchResultSchema } from '../schemas/searchResult';
 
 import { DataApiError, DataApiErrorMapping, mapDataApiError } from './DataApiError';
@@ -336,20 +335,20 @@ export class DataApiRequests {
   }
 
   /**
-   * Perform a postcode-only search for a close court.
+   * Perform a postcode-only search for the nearest courts and service centres.
    *
    * @param postcode the postcode
    */
-  public async performPostcodeOnlySearch(postcode: string): Promise<CourtWithDistance[] | DataApiError> {
+  public async performPostcodeOnlySearch(postcode: string): Promise<SearchResult[] | DataApiError> {
     try {
       const config: AxiosRequestConfig = {
         params: {
           postcode,
         },
       };
-      return await this.get<CourtWithDistance[]>(
-        '/search/courts/v1/postcode',
-        data => courtWithDistanceSchema.array().parse(data),
+      return await this.get<SearchResult[]>(
+        '/search/locations/v1/postcode',
+        data => searchResultSchema.array().parse(data),
         config,
         { cachePolicy: 'admin' }
       );

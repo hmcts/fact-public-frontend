@@ -102,7 +102,7 @@ export default class PostcodeSearchController extends BaseController {
     } else {
       return this.renderView(req, res, 'postcode-results', 'postcode-results', {
         results: {
-          courts: results,
+          locations: results,
         },
         postcodeOnlySearch: true,
         postcode,
