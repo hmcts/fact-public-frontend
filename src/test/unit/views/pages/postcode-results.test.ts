@@ -1,5 +1,6 @@
 import { describe, expect, test } from '@jest/globals';
 
+import { SEARCH_RESULT_TYPES } from '../../../../main/schemas/searchResult';
 import { env, escapeHtml } from '../helpers/nunjucksEnv';
 
 describe('PostcodeResults View', () => {
@@ -7,9 +8,9 @@ describe('PostcodeResults View', () => {
   const welshI18n = require('../../../../main/locales/cy/postcode-results.json');
 
   const baseResults = {
-    courts: [
-      { courtSlug: 'court-1', courtName: 'Court 1', distance: 12.345 },
-      { courtSlug: 'court-2', courtName: 'Court 2', distance: 7.89 },
+    locations: [
+      { id: '1', slug: 'court-1', name: 'Court 1', distance: 12.345, type: SEARCH_RESULT_TYPES.COURT },
+      { id: '2', slug: 'court-2', name: 'Court 2', distance: 7.89, type: SEARCH_RESULT_TYPES.COURT },
     ],
   };
 
@@ -58,7 +59,9 @@ describe('PostcodeResults View', () => {
   test('renders divorce hints and single result for divorce (English)', () => {
     const html = env.render('postcode-results.njk', {
       ...i18n,
-      results: { courts: [{ courtSlug: 'court-1', courtName: 'Court 1', distance: 1.23 }] },
+      results: {
+        locations: [{ id: '1', slug: 'court-1', name: 'Court 1', distance: 1.23, type: SEARCH_RESULT_TYPES.COURT }],
+      },
       postcode: 'AB1 2CD',
       serviceArea: 'divorce',
       isDivorceOrCivil: true,
@@ -72,7 +75,9 @@ describe('PostcodeResults View', () => {
   test('renders civil hints and single result for civil (Welsh)', () => {
     const html = env.render('postcode-results.njk', {
       ...welshI18n,
-      results: { courts: [{ courtSlug: 'court-1', courtName: 'Court 1', distance: 1.23 }] },
+      results: {
+        locations: [{ id: '1', slug: 'court-1', name: 'Court 1', distance: 1.23, type: SEARCH_RESULT_TYPES.COURT }],
+      },
       postcode: 'AB1 2CD',
       serviceArea: 'civil',
       isDivorceOrCivil: true,
@@ -86,7 +91,9 @@ describe('PostcodeResults View', () => {
   test('renders singleResultsHint for one result', () => {
     const html = env.render('postcode-results.njk', {
       ...i18n,
-      results: { courts: [{ courtSlug: 'court-1', courtName: 'Court 1', distance: 1.23 }] },
+      results: {
+        locations: [{ id: '1', slug: 'court-1', name: 'Court 1', distance: 1.23, type: SEARCH_RESULT_TYPES.COURT }],
+      },
       postcode: 'AB1 2CD',
       serviceArea: 'probate',
       isDivorceOrCivil: false,
@@ -169,6 +176,27 @@ describe('PostcodeResults View', () => {
     expect(html).toContain(
       escapeHtml(i18n.postcodeSearchResultsHint.replace('{postcode}', 'AB1 2CD').replace('{total}', '2'))
     );
+  });
+
+  test('renders service centre link for postcode-only search', () => {
+    const html = env.render('postcode-results.njk', {
+      ...i18n,
+      results: {
+        locations: [
+          {
+            id: '1',
+            slug: 'service-centre-1',
+            name: 'Service Centre 1',
+            distance: 1.5,
+            type: SEARCH_RESULT_TYPES.SERVICE_CENTRE,
+          },
+        ],
+      },
+      postcode: 'AB1 2CD',
+      postcodeOnlySearch: true,
+    });
+    expect(html).toContain('href="/service-centres/service-centre-1"');
+    expect(html).toContain('Service Centre 1');
   });
 
   test('renders correctly with no onlineText or onlineUrl', () => {
