@@ -30,8 +30,8 @@
               </p>
             </div>
             <div class="search-result">
-              {% set resultName = searchResults[0].name if searchResults[0].name else searchResults[0].courtName %}
-              {% set resultSlug = searchResults[0].slug if searchResults[0].slug else searchResults[0].courtSlug %}
+              {% set resultName = searchResults[0].name %}
+              {% set resultSlug = searchResults[0].slug %}
               <h2 class="govuk-heading-m">
                 <a class="govuk-link"
                    href="{% if searchResults[0].type === 'SERVICE_CENTRE' %}/service-centres/{{ resultSlug }}{% else %}/courts/{{ resultSlug }}{% endif %}">{{ resultName }}</a>
@@ -58,8 +58,8 @@
             </div>
             <div id="search-results">
               {% for result in searchResults %}
-                {% set resultName = result.name if result.name else result.courtName %}
-                {% set resultSlug = result.slug if result.slug else result.courtSlug %}
+                {% set resultName = result.name %}
+                {% set resultSlug = result.slug  %}
                 <div class="govuk-grid-row">
                   <div class="govuk-grid-column-three-quarters">
                     <h2 class="govuk-heading-m">
