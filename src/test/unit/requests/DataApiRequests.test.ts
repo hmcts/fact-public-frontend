@@ -900,17 +900,18 @@ describe('DataApiRequests', () => {
     it('calls postcode-only endpoint and parses results', async () => {
       const payload = [
         {
-          courtName: 'Court A',
-          courtSlug: 'court-a',
-          courtId: '11111111-1111-4111-9111-111111111111',
+          id: '11111111-1111-4111-9111-111111111111',
+          name: 'Court A',
+          slug: 'court-a',
           distance: 1.1,
+          type: SEARCH_RESULT_TYPES.COURT,
         },
       ];
 
       sandbox
         .stub(dataApi, 'get')
         .withArgs(
-          '/search/courts/v1/postcode',
+          '/search/locations/v1/postcode',
           expectedRequestConfig({
             params: {
               postcode: 'SW1A 1AA',

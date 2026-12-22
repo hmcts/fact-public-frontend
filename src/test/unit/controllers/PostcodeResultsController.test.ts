@@ -7,7 +7,6 @@ import { FactRequest } from '../../../main/interfaces/FactRequest';
 import { DataApiError } from '../../../main/requests/DataApiError';
 import { DataApiRequests } from '../../../main/requests/DataApiRequests';
 import { ServiceArea } from '../../../main/schemas/ServiceAreaSchema';
-import { CourtWithDistance } from '../../../main/schemas/courtWithDistance';
 import { SEARCH_RESULT_TYPES, SearchResult } from '../../../main/schemas/searchResult';
 import { calculateServiceAreaFromSlug, calculateServiceNameFromSlug } from '../../../main/utils/SchemaUtils';
 import {
@@ -25,9 +24,8 @@ jest.mock('../../../main/utils/SchemaUtils', () => ({
 const mockPerformPostcodeSearch: jest.MockedFunction<
   (postcode: string, serviceArea: string, action: string) => Promise<SearchResult[] | DataApiError>
 > = jest.fn();
-const mockPerformPostcodeOnlySearch: jest.MockedFunction<
-  (postcode: string) => Promise<CourtWithDistance[] | DataApiError>
-> = jest.fn();
+const mockPerformPostcodeOnlySearch: jest.MockedFunction<(postcode: string) => Promise<SearchResult[] | DataApiError>> =
+  jest.fn();
 
 const dataApiRequests = {
   performPostcodeSearch: mockPerformPostcodeSearch,
@@ -109,28 +107,25 @@ describe('PostcodeResultsController', () => {
   test('GET: performs postcode only search and renders results', async () => {
     req.query = { postcode: 'SW1A 1AA' };
     req.params = {};
-    mockPerformPostcodeOnlySearch.mockResolvedValue([
+    const locations = [
       {
-        courtName: 'Court',
-        courtSlug: 'court-slug',
-        courtId: '1',
+        id: '1',
+        name: 'Court',
+        slug: 'court-slug',
         distance: 1.2,
+        type: SEARCH_RESULT_TYPES.COURT,
       },
-    ]);
+    ];
+    mockPerformPostcodeOnlySearch.mockResolvedValue(locations);
+
     await controller.get(req as FactRequest, res);
+
     expect(res.render).toHaveBeenCalledWith(
       'postcode-results',
       expect.objectContaining({
         postcodeOnlySearch: true,
         results: {
-          courts: [
-            {
-              courtName: 'Court',
-              courtSlug: 'court-slug',
-              courtId: '1',
-              distance: 1.2,
-            },
-          ],
+          locations,
         },
       })
     );
